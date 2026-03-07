@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  Cpu, 
-  TrendingUp, 
-  ShoppingBag, 
-  Factory, 
-  ArrowRight, 
+import {
+  Cpu,
+  TrendingUp,
+  ShoppingBag,
+  Factory,
+  ArrowRight,
   ChevronRight,
   Zap,
   Shield,
@@ -38,7 +38,7 @@ const Logo = ({ className = "h-8" }: { className?: string }) => (
 
 const Navbar = () => (
   <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center p-6">
-    <motion.div 
+    <motion.div
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       className="material-ultra-thin rounded-full px-6 py-3 flex items-center gap-8 max-w-4xl w-full justify-between shadow-2xl"
@@ -63,7 +63,7 @@ const Hero = () => (
     {/* visionOS Background Orbs */}
     <div className="orb w-[600px] h-[600px] bg-brand-green/20 top-[-10%] left-[-10%]" />
     <div className="orb w-[500px] h-[500px] bg-brand-orange/20 bottom-[-10%] right-[-10%]" />
-    
+
     <div className="max-w-6xl mx-auto text-center relative z-10">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
@@ -94,7 +94,7 @@ const Hero = () => (
 );
 
 const SolutionCard = ({ icon: Icon, title, description, color }: any) => (
-  <motion.div 
+  <motion.div
     whileHover={{ y: -10, scale: 1.02 }}
     className="material-thin liquid-glass-hover p-10 rounded-[32px] flex flex-col gap-8 group cursor-pointer specular"
   >
@@ -114,19 +114,19 @@ const SolutionCard = ({ icon: Icon, title, description, color }: any) => (
 const Solutions = () => (
   <section id="solutions" className="py-32 px-6 max-w-7xl mx-auto">
     <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-      <SolutionCard 
+      <SolutionCard
         icon={TrendingUp}
         title="Fintech"
         description="High-frequency predictive models and autonomous risk management for modern financial institutions."
         color="bg-blue-400"
       />
-      <SolutionCard 
+      <SolutionCard
         icon={ShoppingBag}
         title="E-commerce"
         description="Hyper-personalized customer journeys and intelligent inventory forecasting at global scale."
         color="bg-brand-green"
       />
-      <SolutionCard 
+      <SolutionCard
         icon={Factory}
         title="Manufacturing"
         description="Next-gen computer vision and IoT orchestration for fully autonomous production environments."
@@ -148,7 +148,7 @@ const ContactSection = () => (
           <p className="text-white/50 text-xl mb-12 font-light leading-relaxed">
             Ready to integrate advanced AI into your workflow? Our team in Hong Kong is here to help you design the future.
           </p>
-          
+
           <div className="space-y-8">
             <div className="flex items-center gap-6 group">
               <div className="w-14 h-14 rounded-2xl material-thin flex items-center justify-center text-brand-green group-hover:scale-110 transition-transform">
@@ -182,7 +182,7 @@ const ContactSection = () => (
             </div>
           </div>
         </div>
-        
+
         <div className="liquid-glass rounded-3xl p-8 md:p-12 border-white/10">
           <form className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -248,7 +248,7 @@ const Footer = () => (
       </div>
     </div>
     <div className="max-w-7xl mx-auto mt-24 pt-10 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-widest text-white/20">
-      <p>© 2024 Bings Limited. Registered in Hong Kong.</p>
+      <p>© 2026 Bings Limited. Registered in Hong Kong.</p>
       <div className="flex gap-8">
         <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
         <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
@@ -264,7 +264,7 @@ export default function LandingPage() {
       <main>
         <Hero />
         <Solutions />
-        
+
         {/* Features Preview */}
         <section className="py-32 px-6">
           <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
