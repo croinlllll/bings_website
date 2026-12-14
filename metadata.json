@@ -1,5 +1,6 @@
 {
-  "name": "Bings Limited - Hong Kong AI Solutions",
-  "description": "Official website for Bings Limited, a Hong Kong-based technology company providing AI solutions for Fintech, E-commerce, and Manufacturing.",
-  "requestFramePermissions": []
+  "name": "Bings Limited",
+  "description": "Bings Limited provides AI infrastructure, enterprise model APIs and financial technology services from Central, Hong Kong.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

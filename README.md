@@ -1,20 +1,36 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Bings Limited
 
-# Run and deploy your AI Studio app
+Bings 的三语网站使用 React、TypeScript 和 Vite。生产构建会预渲染各语言的页面，并生成站点地图和重定向规则。
 
-This contains everything you need to run your app locally.
+## 本地运行
 
-View your app in AI Studio: https://ai.studio/apps/d73e6f02-58ea-4e12-984a-b77b7c0167c9
+使用 Node.js 22 和 npm，在项目根目录执行
 
-## Run Locally
+```sh
+npm ci
+npm run dev -- --host 127.0.0.1
+```
 
-**Prerequisites:**  Node.js
+打开 [简体中文](http://127.0.0.1:3000/zh/)、[繁體中文](http://127.0.0.1:3000/zh-HK/) 或 [English](http://127.0.0.1:3000/en/)。根路径默认使用繁体中文。询价表单在浏览器内生成邮件草稿，需要用户自行发送。
 
+## 检查与构建
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```sh
+npm run lint
+npm test
+npm run build
+npm run preview
+```
+
+## 页面与配置
+
+三种语言沿用相同的页面路径。完整列表见 `src/i18n/routes.ts`。
+
+| 路径（省略语言前缀） | 入口 |
+| --- | --- |
+| `/` | `src/App.tsx` 和 `src/components/home/` |
+| `/enterprise/`、`/partner/`、`/monitor/`、`/mac-rental/` | `src/pages/business/`、`src/pages/monitor/` 和 `src/pages/mac/` |
+| `/blog/` 和五篇文章 | `src/pages/blog/` |
+| `/about/`、`/finance/`、`/castdice/` 及各条款和隐私页面 | `src/AppWithRoutes.tsx` |
+
+域名配置位于 `src/i18n/routes.ts` 和 `public/robots.txt`，联系邮箱及办公地址位于 `src/i18n/common.ts`。网站统计和站点验证默认关闭。

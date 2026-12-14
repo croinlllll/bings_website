@@ -1,0 +1,68 @@
+import { useLayoutEffect, type ComponentType } from 'react';
+import { useSite } from './i18n';
+import { type BlogPage, type Page } from './i18n/routes';
+import Header from './components/Header';
+import Footer from './components/Footer';
+
+export type SitePage = Exclude<Page, BlogPage>;
+
+// Both the static build and the browser load the same view. Keep client bundles per route.
+const routes = {
+  '': () => import('./App'),
+  about: () => import('./pages/About'),
+  enterprise: () => import('./pages/business/Enterprise'),
+  partner: () => import('./pages/business/Partner'),
+  monitor: () => import('./pages/monitor/Monitor'),
+  'mac-rental': () => import('./pages/mac/MacRental'),
+  finance: () => import('./pages/Finance'),
+  castdice: () => import('./components/CastdiceProduct'),
+  'castdice/privacy': () => import('./pages/CastdicePrivacy'),
+  'castdice/terms': () => import('./pages/CastdiceTerms'),
+  privacy: () => import('./pages/BingsPrivacy'),
+  terms: () => import('./pages/BingsTerms'),
+} satisfies Record<SitePage, () => Promise<{ default: ComponentType }>>;
+
+export async function loadView(page: SitePage) {
+  return (await routes[page]()).default;
+}
+
+type Props = { page: SitePage | null; View: ComponentType | null };
+
+export default function AppWithRoutes({ page, View }: Props) {
+  const { locale, t, href } = useSite();
+  useLayoutEffect(() => {
+    if (page === null) {
+      document.documentElement.lang = locale;
+      document.title = '404 | Bings Limited';
+      document.querySelectorAll('link[rel=canonical], link[hreflang]').forEach(link => link.remove());
+      return;
+    }
+    if (import.meta.env.DEV || locale !== document.documentElement.lang) {
+      let active = true;
+      void import('./i18n/metadata').then(({ updatePageHead }) => {
+        if (active) updatePageHead(page, locale);
+      });
+      return () => { active = false; };
+    }
+  }, [locale, page]);
+
+  useLayoutEffect(() => {
+    // Restore the initial fragment after loading the view in development or from an old link.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
+  return (
+    <>
+      <Header page={page} />
+      <main id="main" tabIndex={-1} className="tv-main">
+        {View ? <View /> : (
+          <div className="tv-message">
+            <h1>404 · {t('missing')}</h1>
+            <a href={href('/')}>{t('home')}</a>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}

@@ -1,0 +1,1 @@
+const e={"zh-HK":{hk:"香港",vn:"越南",my:"馬來西亞",ph:"菲律賓",mx:"墨西哥",br:"巴西"},"zh-CN":{hk:"香港",vn:"越南",my:"马来西亚",ph:"菲律宾",mx:"墨西哥",br:"巴西"},en:{hk:"Hong Kong",vn:"Vietnam",my:"Malaysia",ph:"Philippines",mx:"Mexico",br:"Brazil"}},h=["vn","my","mx","ph"];function m(a){const n=h.map(i=>e[a][i]);return a==="en"?n.slice(0,-1).join(", ")+" and the "+n.at(-1):n.join("、")}export{m as b,e as p};
