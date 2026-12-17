@@ -17,6 +17,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { useSite } from '../../i18n';
+import BingsLogo from '../BingsLogo';
 import { useHome } from './messages';
 import { PresenceMap } from './PresenceMap';
 import { branchLocations } from '../../i18n/locations';
@@ -106,7 +107,7 @@ export function Architecture() {
       </section>
       <section className="tv-stack tv-circuit" id="architecture">
         <div className="tv-figure-meta">
-          <span>◈ Bings</span>
+          <BingsLogo width={54} />
           {m.diagram}
         </div>
         <h2>{m.diagramTitle}</h2>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useSite, type Locale } from '../i18n';
 import { animateSequence } from './home/sequence';
+import BingsLogo from './BingsLogo';
 
 const en = {
   tagline: 'Hong Kong · AI infrastructure',
@@ -138,7 +139,7 @@ export default function Hero() {
         </div>
         <div className="tv-word">
           <canvas aria-hidden="true" className="tv-stars" />
-          <span className="tv-static-name">Bings</span>
+          <BingsLogo className="tv-static-name" width={392} alt="" />
           <p>{c.tagline}</p>
         </div>
         <header className="tv-caption tv-intro">

@@ -17,7 +17,18 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
   assert.doesNotMatch(read('404.html'), /rel="canonical"/);
   assert.match(read('404.html'), /noindex/);
   assert.match(read('404.html'), /Bings Limited/);
+  assert.ok(read('404.html').includes('src="/brand/bings.svg"'));
   assert.match(read('bings.svg'), /<svg\b/);
+  assert.match(read('brand/bings.svg'), /<path\b/);
+  const manifest = JSON.parse(read('site.webmanifest'));
+  for (const icon of [...manifest.icons, { src: '/apple-touch-icon.png', sizes: '180x180' }]) {
+    const png = readFileSync(join(outDir, icon.src));
+    assert.equal(png.readUInt32BE(0), 0x89504e47);
+    assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), icon.sizes);
+  }
+  const logo = origin + '/brand/bings.png';
+  assert.ok(readFileSync(join(outDir, 'brand/bings.png')).length);
+  assert.ok(readFileSync(join(outDir, 'brand/bings-hong-kong.jpg')).length);
   const expected = new Set<string>();
   const rules = read('_redirects').trim().split('\n');
   for (const lang of locales) {
@@ -27,6 +38,8 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
       'zh-CN': ['香港', '越南', '马来西亚', '墨西哥', '菲律宾', '巴西'],
     }[lang];
     const home = read(prefixes[lang] + '/index.html');
+    assert.match(home, /class="tv-static-name"[^>]*src="\/brand\/bings.svg"/);
+    assert.ok(home.includes('property="og:image" content="' + origin + '/brand/bings-hong-kong.jpg"'));
     const hero = home.match(/<header class="tv-caption tv-intro">(.*?)<\/header>/s)![1];
     assert.doesNotMatch(home.split('</head>')[0], /\bAPIs?\b/i, lang + ' homepage metadata');
     const main = home.match(/<main\b[^>]*>(.*?)<\/main>/s)![1];
@@ -124,6 +137,7 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
       assert.ok(article.includes('href="' + author + '#editorial" rel="author"'));
       assert.match(article, /rel="author"[^>]*>[^<]*Bings Lab<\/a>/);
       assert.equal(post.publisher.name, 'Bings Limited');
+      assert.equal(post.publisher.logo, logo);
       assert.equal(post.datePublished, '2026-12-14');
       assert.equal(post.author['@id'], origin + '/#bings-lab');
       assert.equal(post.author.name, 'Bings Lab');
@@ -166,6 +180,11 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
       documents.set(path, html);
       assert.match(html, /<title>[^<]+ \| Bings Limited<\/title>/, path);
       assert.ok(html.includes('rel="icon" href="/bings.svg"'), path);
+      assert.ok(html.includes('rel="apple-touch-icon"'), path);
+      assert.ok(html.includes('rel="manifest" href="/site.webmanifest"'), path);
+      for (const block of [html.split('</header>')[0], html.split('<footer')[1]]) {
+        assert.match(block, /class="tv-wordmark"[^>]*><img [^>]*src="\/brand\/bings\.svg"/, path);
+      }
       assert.ok(html.includes('aria-label="Bings"'), path);
       for (const [, address] of html.matchAll(/href="mailto:([^"?]+)/g)) {
         assert.equal(address, 'contact@bings.tech', path);
@@ -189,7 +208,8 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
         assert.ok(html.includes('href="' + prefixes[lang] + '/enterprise/"'));
         assert.ok(html.includes('href="' + prefixes[lang] + '/mac-rental/"'));
         assert.ok(!html.includes('cg_hk_bg.mp4'));
-        assert.ok(graph.some((node: {'@type': string}) => node['@type'] === 'Organization'));
+        assert.ok(graph.some((node: {'@type': string, logo: string}) =>
+          node['@type'] === 'Organization' && node.logo === logo));
       }
       if (page === 'enterprise') {
         assert.equal(html.match(/<details[ >]/g)?.length, 6);

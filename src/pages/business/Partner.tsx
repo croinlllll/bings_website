@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { PanelsTopLeft, Zap } from 'lucide-react';
 import { useSite } from '../../i18n';
+import BingsLogo from '../../components/BingsLogo';
 import Inquiry, { type Field } from './Inquiry';
 import { partnerCopy } from './partnerCopy';
 import { HeroCopy, Metrics, Reveal, SectionTitle, type Pair } from './shared';
@@ -58,7 +59,7 @@ function Documentation() {
   return (
     <div className="part-document" aria-hidden>
       <div /><div /><div />
-      <span>&lt;/&gt;　README</span><span>✦　Bings</span>
+      <span>&lt;/&gt;　README</span><span><BingsLogo width={49} alt="" /></span>
     </div>
   );
 }
@@ -67,7 +68,7 @@ function Integration({ text }: { text: Pair }) {
   return (
     <div className="part-flow">
       <span><PanelsTopLeft size={18} aria-hidden />{text[0]}</span>
-      <i /><span><b>BINGS</b></span><i />
+      <i /><span><BingsLogo width={59} /></span><i />
       <span><Zap size={18} aria-hidden />{text[1]}</span>
     </div>
   );

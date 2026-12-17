@@ -10,7 +10,10 @@ export function blogMetadata(page: BlogPage, locale: Locale) {
   const description = post?.content[locale].summary ?? labels[locale].description;
   const cover = page === 'blog' ? articlePages[0] : page;
   const image = siteOrigin + '/sites/' + cover + '.webp';
-  const publisher = { '@type': 'Organization', '@id': siteOrigin + '/#organization', name: 'Bings Limited', url: siteOrigin + '/' };
+  const publisher = {
+    '@type': 'Organization', '@id': siteOrigin + '/#organization', name: 'Bings Limited',
+    url: siteOrigin + '/', logo: siteOrigin + '/brand/bings.png',
+  };
   const author = {
     '@type': 'Organization', '@id': siteOrigin + '/#bings-lab', name: 'Bings Lab',
     url: pageUrl(locale, 'about') + '#editorial',

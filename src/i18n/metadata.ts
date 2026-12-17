@@ -59,6 +59,7 @@ export function siteMetadata(page: SitePage, locale: Locale) {
   const service = page === 'enterprise' || page === 'mac-rental';
   const graph: object[] = [
     { '@type': 'Organization', ...org, name: 'Bings Limited', url: siteOrigin + '/', email: contactEmail,
+      logo: siteOrigin + '/brand/bings.png',
       publishingPrinciples: pageUrl(locale, 'about') + '#editorial',
       alternateName: 'Bings' },
     { '@type': 'WebSite', ...website, url: siteOrigin + '/', name: 'Bings', publisher: org, inLanguage: locales },
@@ -81,8 +82,12 @@ export function siteMetadata(page: SitePage, locale: Locale) {
   const mac = page === 'mac-rental';
   return {
     title, description, url, article: false,
-    image: siteOrigin + (mac ? '/sites/mac/mac-mini-1440.webp' : '/sites/home/hk-poster.jpg'),
-    alt: mac ? 'Mac mini' : { en: 'City skyline at dusk', 'zh-HK': '黃昏的城市天際線', 'zh-CN': '黄昏的城市天际线' }[locale],
+    image: siteOrigin + (mac ? '/sites/mac/mac-mini-1440.webp' : '/brand/bings-hong-kong.jpg'),
+    alt: mac ? 'Mac mini' : {
+      en: 'Bings logo above Victoria Harbour, Hong Kong',
+      'zh-HK': 'Bings 標誌與香港維港夜景',
+      'zh-CN': 'Bings 标志与香港维港夜景',
+    }[locale],
     schema: { '@context': 'https://schema.org', '@graph': graph },
   };
 }

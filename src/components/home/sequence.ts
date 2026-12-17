@@ -7,6 +7,7 @@ export function animateSequence(root: HTMLElement) {
   const pin = root.querySelector<HTMLElement>('.tv-stage')!;
   const cue = root.querySelector<HTMLButtonElement>('.tv-cue')!;
   const canvas = root.querySelector<HTMLCanvasElement>('.tv-stars')!;
+  const logo = root.querySelector<HTMLImageElement>('.tv-static-name')!;
   const video = root.querySelector('video')!;
   const layers = [...root.querySelectorAll<HTMLCanvasElement>('.tv-echo')];
   const captions = [...root.querySelectorAll<HTMLElement>('.tv-caption')];
@@ -91,7 +92,7 @@ export function animateSequence(root: HTMLElement) {
   }
   function prepare() {
     if (disposed) return;
-    if (!reduced.matches) render = createWord(canvas);
+    render = !reduced.matches && logo.naturalWidth ? createWord(canvas, logo) : undefined;
     root.dataset.ready = String(!!render);
     update();
   }
@@ -104,7 +105,7 @@ export function animateSequence(root: HTMLElement) {
     if (visible) schedule();
   });
   observer.observe(pin);
-  document.fonts.load('800 120px "Schibsted Grotesk"', 'Bings').then(prepare, prepare);
+  logo.decode().then(prepare, prepare);
   update();
   video.addEventListener('play', schedule);
   document.addEventListener('visibilitychange', schedule);

@@ -41,7 +41,7 @@
 .part-methods article:last-child li:nth-child(2) { transform: translateY(-7px); }
 .part-flow { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 28px 0 8px; font-size: 12px; color: #555; }
 .part-flow span { display: inline-flex; align-items: center; gap: 6px; padding: 14px 20px; background: white; border-radius: 8px; white-space: nowrap; }
-.part-flow b { color: var(--accent-text); font-size: 14px; }
+.part-flow span:has(img) { padding-block: 8px; }
 .part-flow i { height: 1px; background: #ccdbd9; flex: 1; min-width: 16px; }
 .part-document { width: 100%; max-width: 360px; aspect-ratio: 4 / 3; position: relative; margin: auto auto 0; }
 .part-document div { position: absolute; inset: 30% 23% 2%; border-radius: 10px; background: linear-gradient(#c2e1fe, #e6f2ff); box-shadow: 0 10px 25px #8fc4ff1c; }
@@ -49,7 +49,7 @@
 .part-document div:first-child { transform: translate(-38%, 12%) rotate(-17deg) scale(.84); opacity: .6; }
 .part-document div:nth-child(2) { transform: translate(38%, 20%) rotate(17deg) scale(.84); opacity: .6; }
 .part-document span { position: absolute; top: 50%; left: 6%; padding: 8px 15px; color: #495970; font-size: 11px; font-weight: 600; background: white; border-radius: 8px; box-shadow: 0 6px 20px #90b2d560; }
-.part-document span:last-child { top: 68%; left: auto; right: 8%; color: var(--accent-text); }
+.part-document span:last-child { top: 68%; left: auto; right: 8%; }
 .part-process { text-align: center; }
 .part-process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .part-process li { padding: 36px 24px; border-radius: 20px; background: #f7f9f2; }

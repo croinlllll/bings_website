@@ -22,7 +22,7 @@
 .tv-circuit { background-color:#0a0e0c; background-image:repeating-linear-gradient(60deg,#ffffff04 0 1px,transparent 1px 34px),repeating-linear-gradient(-60deg,#ffffff04 0 1px,transparent 1px 34px); border:1px solid #253129; border-radius:12px; color:#bac9bb; padding:20px 28px; }
 .tv-stack { width:min(87.5%,1350px); margin:0 auto 26px; }
 .tv-figure-meta,.tv-legend,.tv-api-diagram figcaption { color:#91a395; display:flex; justify-content:space-between; font-size:12px; gap:12px; }
-.tv-figure-meta { font-family:var(--font-mono); letter-spacing:.15em; text-transform:uppercase; }
+.tv-figure-meta { align-items:center; font-family:var(--font-mono); letter-spacing:.15em; text-transform:uppercase; }
 .tv-home .tv-stack h2 { text-align:center; font-size:clamp(22px,2vw,28px); letter-spacing:-.02em; color:#eef3ea; margin:12px 0 18px; }
 .tv-tier { width:100%; display:grid; position:relative; grid-template-columns:1fr 2fr 1fr; align-items:center; max-width:960px; margin:auto; min-height:190px; padding-bottom:26px; font-size:14px; }
 .tv-wires { position:absolute; inset:0; width:100%; height:calc(100% - 26px); pointer-events:none; color:#384b40; }

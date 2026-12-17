@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <path fill="#76b900" fill-rule="evenodd" d="M5 4h16c6 0 9 3 9 7.5 0 3-1.5 5-4 6 3.5 1 5.5 3.3 5.5 6.7C31.5 29 28 32 22 32H5zM12 10v5h8c2 0 3-1 3-2.5S22 10 20 10zM12 20v6h9c2 0 3-1 3-3s-1-3-3-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Bings</title>
+  <path fill="#33cc33" fill-rule="evenodd" d="M12 9a5 5 0 0 1 10 0v14.7A20 20 0 0 1 52 41v1a20 20 0 0 1-40 0Zm10 32v1a10 10 0 0 0 20 0v-1a10 10 0 0 0-20 0Z"/>
+  <path fill="#ff6600" d="M41 1c2 2.6 3.1 5.1 3.1 8.1 0 4.4-3.7 8.2-8 8.2-2.7 0-4.4-2.4-4.4-5.7C31.7 7.2 35.9 3.2 41 1Z"/>
 </svg>

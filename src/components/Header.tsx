@@ -3,13 +3,13 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, 
 import { useSite, selectLanguage } from '../i18n';
 import { navigationFor, type NavGroup, type NavLink } from '../i18n/navigation';
 import { isBlogPage, locales, languageNames, type Page } from '../i18n/routes';
+import BingsLogo from './BingsLogo';
 
 export function Wordmark() {
   const { href } = useSite();
   return (
     <a href={href('/')} className="tv-wordmark" aria-label="Bings">
-      <img width="34" height="34" src="/bings.svg" alt="" />
-      BINGS
+      <BingsLogo width={86} alt="" />
     </a>
   );
 }

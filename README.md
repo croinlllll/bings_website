@@ -2,6 +2,12 @@
 
 Bings 的三语网站使用 React、TypeScript 和 Vite。生产构建会预渲染各语言的页面，并生成站点地图和重定向规则。
 
+## 品牌素材
+
+[预览品牌素材](design/Bings-brand-preview.png) · [下载完整素材包](design/Bings-Brand-Kit.zip)
+
+解压后打开 `Bings-Brand-Kit/index.html`，可离线切换字标配色，下载矢量文件、透明 PNG、图标和分享封面。网站构建只使用 `public/` 下的品牌资源，`design/` 中的素材包和预览图不随网站发布。
+
 ## 本地运行
 
 使用 Node.js 22 和 npm，在项目根目录执行
