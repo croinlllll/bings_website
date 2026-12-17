@@ -6,7 +6,7 @@ import { Wordmark } from './Header';
 
 export default function Footer() {
   const { locale, t, href } = useSite();
-  const [solutions, industries, developers] = navigationFor(locale).groups;
+  const [solutions, industries, finance, developers] = navigationFor(locale).groups;
   return (
     <footer className="tv-footer">
       <div className="tv-foot-grid">
@@ -24,7 +24,10 @@ export default function Footer() {
           {[industries.overview, ...solutions.items].map(item => (
             <a key={item.path} href={href(item.path)}>{item.title}</a>
           ))}
-          <a href={href('/castdice')}>CastDice</a>
+          <h2 className="mt-6">{finance.title}</h2>
+          {[finance.overview, ...finance.items].map(item => (
+            <a key={item.path} href={href(item.path)}>{item.title}</a>
+          ))}
         </div>
         <div>
           <h2>{developers.title}</h2>
@@ -40,7 +43,7 @@ export default function Footer() {
           <a href={'mailto:' + contactEmail}>
             {contactEmail} <ArrowUpRight size={14} />
           </a>
-          <a href={href('/')}>bings.tech</a>
+          <a href={href('/')}>www.bings.tech</a>
         </div>
       </div>
       <div className="tv-legal">

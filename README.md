@@ -36,7 +36,9 @@ npm run preview
 | --- | --- |
 | `/` | `src/App.tsx` 和 `src/components/home/` |
 | `/enterprise/`、`/partner/`、`/monitor/`、`/mac-rental/` | `src/pages/business/`、`src/pages/monitor/` 和 `src/pages/mac/` |
-| `/blog/` 和五篇文章 | `src/pages/blog/` |
+| `/blog/` 和七篇文章 | `src/pages/blog/` |
 | `/about/`、`/finance/`、`/castdice/` 及各条款和隐私页面 | `src/AppWithRoutes.tsx` |
 
 域名配置位于 `src/i18n/routes.ts` 和 `public/robots.txt`，联系邮箱及办公地址位于 `src/i18n/common.ts`。网站统计和站点验证默认关闭。
+
+[2026-12-18 网站优化任务、发布检查与复查指标](docs/SEO-RELEASE-2026-12-18.md)

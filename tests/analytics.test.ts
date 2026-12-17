@@ -12,14 +12,14 @@ test('Google integrations are absent by default and reject invalid configuration
 
 test('measurement uses canonical page data only', () => {
   const params = pageParameters('/zh/enterprise/', 'https://www.google.com.hk/search?q=private');
-  assert.equal(params?.page_location, 'https://bings.tech/zh/enterprise/');
+  assert.equal(params?.page_location, 'https://www.bings.tech/zh/enterprise/');
   assert.equal(params?.page_referrer, 'https://www.google.com.hk/');
   assert.equal(params?.site_locale, 'zh-CN');
   assert.equal(pageParameters('/en/404/',''), null);
   assert.equal(pageParameters('/en/enterprise/?email=x',''), null);
   assert.equal(pageParameters('/en/','https://www.google.com.example.test/from')?.page_referrer, '');
-  assert.equal(pageParameters('/en/','https://bings.tech/en/blog/api-invoice-reconciliation/?name=private#test')?.page_referrer,
-    'https://bings.tech/en/blog/api-invoice-reconciliation/');
+  assert.equal(pageParameters('/en/','https://www.bings.tech/en/blog/api-invoice-reconciliation/?name=private#test')?.page_referrer,
+    'https://www.bings.tech/en/blog/api-invoice-reconciliation/');
 });
 
 test('GA4 is opt-in, deduplicates views, filters actions and stops after withdrawal', () => {

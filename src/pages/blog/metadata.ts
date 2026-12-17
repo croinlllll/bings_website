@@ -1,3 +1,4 @@
+import { organization } from '../../i18n/organization';
 import { common } from '../../i18n/common';
 import { articlePages, pageUrl, siteOrigin, type BlogPage, type Locale } from '../../i18n/routes';
 import { labels, posts } from './content';
@@ -10,10 +11,7 @@ export function blogMetadata(page: BlogPage, locale: Locale) {
   const description = post?.content[locale].summary ?? labels[locale].description;
   const cover = page === 'blog' ? articlePages[0] : page;
   const image = siteOrigin + '/sites/' + cover + '.webp';
-  const publisher = {
-    '@type': 'Organization', '@id': siteOrigin + '/#organization', name: 'Bings Limited',
-    url: siteOrigin + '/', logo: siteOrigin + '/brand/bings.png',
-  };
+  const publisher = organization(locale);
   const author = {
     '@type': 'Organization', '@id': siteOrigin + '/#bings-lab', name: 'Bings Lab',
     url: pageUrl(locale, 'about') + '#editorial',

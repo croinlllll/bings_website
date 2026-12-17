@@ -5,9 +5,9 @@ import { animateSequence } from './home/sequence';
 import BingsLogo from './BingsLogo';
 
 const en = {
-  tagline: 'Hong Kong · AI infrastructure',
-  title: 'Enterprise AI and fintech',
-  intro: 'Bings brings AI into the tools teams use to check shipping documents and review flagged transactions.',
+  tagline: 'Hong Kong · Enterprise AI',
+  title: 'AI for everyday operations',
+  intro: 'Bings connects office assistants and model APIs to your order workflow. Staff review exceptions before anything changes.',
   explore: 'Explore industries',
   scroll: 'Scroll to explore',
   pause: 'Pause video',
@@ -27,9 +27,9 @@ const en = {
 const copy: Record<Locale, typeof en> = {
   en,
   'zh-HK': {
-    tagline: '香港 · AI 基礎設施',
-    title: '企業 AI 應用與金融科技',
-    intro: '從核對貨運單據到覆核交易風險，Bings 協助團隊在現有系統中使用 AI。',
+    tagline: '香港 · 企業 AI',
+    title: '把 AI 接入日常營運',
+    intro: 'Bings 把辦公助手與模型 API 接入訂單流程，先核對貨號及數量，再由同事確認差異。',
     explore: '查看行業應用',
     scroll: '向下探索',
     pause: '暫停影片',
@@ -47,9 +47,9 @@ const copy: Record<Locale, typeof en> = {
     next: '瀏覽八個行業',
   },
   'zh-CN': {
-    tagline: '香港 · AI 基础设施',
-    title: '企业 AI 应用与金融科技',
-    intro: '从核对货运单据到复核交易风险，Bings 帮助团队在现有系统中使用 AI。',
+    tagline: '香港 · 企业 AI',
+    title: '让 AI 接入日常运营',
+    intro: 'Bings 把办公助手和模型 API 接入订单流程，先核对货号和数量，再由同事确认差异。',
     explore: '查看行业应用',
     scroll: '向下探索',
     pause: '暂停视频',
@@ -149,12 +149,12 @@ export default function Hero() {
           </h1>
           <p>{c.intro}</p>
           <div>
-            <a className="tv-link" href="#industries">
-              {c.explore}
+            <a className="tv-link" href="#assistants">
+              {t('products')}
               <ArrowDown />
             </a>
-            <a className="tv-link tv-outline" href="#assistants">
-              {t('assistants')}
+            <a className="tv-link tv-outline" href="#industries">
+              {c.explore}
               <ArrowDown />
             </a>
             <a className="tv-text-link" href="#contact">{t('contact')} <ArrowUpRight /></a>
