@@ -44,6 +44,8 @@ export function staticRoutes(): Plugin {
       const entry = bundle['index.html'];
       if (!options.dir || entry?.type !== 'asset') throw new Error('Missing HTML entry');
       const locations: string[] = [];
+      const rental = Object.values(bundle).find(asset => asset.type === 'chunk' && asset.name === 'MacRental');
+      const rentalPreload = rental ? '<link rel="modulepreload" href="/' + rental.fileName + '">' : '';
       for (const page of pages) {
         const file = (locale: Locale) => localizedPath(locale, '/' + page).slice(1);
         const url = (locale: Locale) => pageUrl(locale, page);
@@ -91,7 +93,7 @@ export function staticRoutes(): Plugin {
           const analytics = tracking.id
             ? '<meta name="bings-analytics" content="' + tracking.id + '" />' : '';
           const html = template
-            .replace('</head>', () => head + verification + analytics + '</head>')
+            .replace('</head>', () => head + verification + analytics + (page === 'mac-rental' ? rentalPreload : '') + '</head>')
             .replace('<div id="root"></div>', () => '<div id="root">' + body + '</div>');
           mkdirSync(dirname(destination), { recursive: true });
           writeFileSync(destination, html);
